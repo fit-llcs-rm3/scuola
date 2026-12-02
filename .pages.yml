@@ -1,0 +1,240 @@
+# Configurazione di Pages CMS (https://pagescms.org)
+# Definisce i moduli con cui si modificano i testi del sito.
+
+media:
+  input: assets/img
+  output: /assets/img
+  extensions: [jpg, jpeg, png, webp]
+
+content:
+  # ---------------------------------------------------------------
+  # Testi generali della pagina
+  # ---------------------------------------------------------------
+  - name: home
+    label: Testi della pagina
+    type: file
+    path: _data/home.yml
+    format: yaml
+    fields:
+      - name: titolo_corsivo
+        label: Titolo (parte in corsivo)
+        type: string
+      - name: titolo_tondo
+        label: Titolo (parte in tondo)
+        type: string
+      - name: sottotitolo
+        label: Sottotitolo
+        type: string
+        description: "Corsivo: *parola*; neretto: **parola**; link: [testo](https://indirizzo)."
+      - name: crediti
+        label: Riga sotto il sottotitolo
+        type: rich-text
+        description: Lasciare vuoto per non mostrarla.
+
+      - name: progetto_titolo
+
+        description: "Corsivo: *parola*; neretto: **parola**; link: [testo](https://indirizzo)."
+        label: "Il progetto: titolo"
+        type: string
+      - name: progetto_testo
+        label: "Il progetto: testo"
+        type: rich-text
+
+      - name: scuole_titolo
+
+        description: "Corsivo: *parola*; neretto: **parola**; link: [testo](https://indirizzo)."
+        label: "Iniziative per le scuole: titolo"
+        type: string
+      - name: scuole_testo
+        label: "Iniziative per le scuole: testo introduttivo"
+        type: rich-text
+      - name: formati
+        label: "Iniziative per le scuole: formati"
+        type: object
+        list: true
+        fields:
+          - name: nome
+            label: Nome
+            type: string
+            description: "Corsivo: *parola*; neretto: **parola**; link: [testo](https://indirizzo)."
+          - name: descrizione
+            label: Descrizione breve
+            type: string
+            description: "Corsivo: *parola*; neretto: **parola**; link: [testo](https://indirizzo)."
+      - name: scuole_temi
+        label: "Iniziative per le scuole: temi affrontati"
+        type: rich-text
+
+      - name: catalogo_titolo
+
+        description: "Corsivo: *parola*; neretto: **parola**; link: [testo](https://indirizzo)."
+        label: "Catalogo: titolo"
+        type: string
+
+      - name: richiesta_titolo
+
+        description: "Corsivo: *parola*; neretto: **parola**; link: [testo](https://indirizzo)."
+        label: "Richiesta: titolo"
+        type: string
+      - name: richiesta_etichetta
+        label: "Richiesta: etichetta"
+        type: string
+        description: "Corsivo: *parola*; neretto: **parola**; link: [testo](https://indirizzo)."
+      - name: richiesta_testo
+        label: "Richiesta: testo"
+        type: rich-text
+      - name: modulo_url
+        label: "Richiesta: indirizzo del modulo (es. Microsoft Forms)"
+        type: string
+        description: Lasciare vuoto finché il modulo non è pronto; il pulsante non verrà mostrato.
+      - name: email
+        label: "Richiesta: email di contatto"
+        type: string
+
+      - name: dipartimento_nome
+        label: "Piè di pagina: nome del Dipartimento"
+        type: string
+      - name: dipartimento_url
+        label: "Piè di pagina: link del Dipartimento"
+        type: string
+      - name: bando_url
+        label: "Piè di pagina: link del Bando"
+        type: string
+
+  # ---------------------------------------------------------------
+  # Catalogo: una scheda per ogni attività
+  # ---------------------------------------------------------------
+  - name: attivita
+    label: Attività del catalogo
+    type: collection
+    path: _attivita
+    format: yaml-frontmatter
+    view:
+      fields: [titolo, ambito, grado]
+      primary: titolo
+    fields:
+      - name: titolo
+        label: Titolo
+        type: string
+        required: true
+        description: "Per il corsivo racchiudere la parola tra asterischi: Tradurre la *Commedia* di Dante"
+      - name: titolo_breve
+        label: Titolo breve (sotto la tessera)
+        type: string
+        description: Facoltativo. Se vuoto, sotto la tessera compare il titolo completo.
+      - name: ordine
+        label: Posizione nel catalogo
+        type: number
+        description: 1 = prima attività, 2 = seconda, e così via.
+      - name: etichetta
+        label: Scritta grande nella tessera
+        type: text
+        description: "Due righe brevi, una per riga. Corsivo tra asterischi: *Commedia*"
+      - name: ambito
+        label: Ambito (etichetta rossa)
+        type: string
+        description: "Corsivo: *parola*; neretto: **parola**; link: [testo](https://indirizzo)."
+      - name: grado
+        label: Destinatari
+        type: select
+        options:
+          values:
+            - Scuola secondaria di I grado
+            - Scuola secondaria di II grado
+            - Scuola secondaria di I e II grado
+            - Scuola secondaria di X grado
+      - name: retro
+        label: Scritta sul retro della tessera
+        type: text
+        description: "Compare passando col mouse sulla tessera. Invio per andare a capo (es. Scuola secondaria / di secondo grado). Se vuoto, compare la voce di Destinatari. Corsivo: *parola*; neretto: **parola**."
+      - name: formato
+        label: Formato
+        type: string
+        description: "Es. lezione aperta, seminario, laboratorio. Corsivo: *parola*; neretto: **parola**; link: [testo](https://indirizzo)."
+      - name: durata
+        label: Durata
+        type: string
+        description: "Corsivo: *parola*; neretto: **parola**; link: [testo](https://indirizzo)."
+      - name: sede
+        label: Sede
+        type: string
+        description: "Corsivo: *parola*; neretto: **parola**; link: [testo](https://indirizzo)."
+      - name: docenti
+        label: A cura di
+        type: rich-text
+        description: "Per il link alla pagina del docente selezionare il nome e usare il pulsante del link. Più docenti separati da virgola."
+
+      - name: fronte
+        label: Testo a fronte (facoltativo)
+        type: object
+        description: "Tre possibilità: entrambe le colonne compilate (testo a fronte); solo la colonna sinistra (testo citato, a tutta larghezza); nessuna (il riquadro non compare). La colonna sinistra è quella che decide: se il suo testo è vuoto, il riquadro non compare."
+        fields:
+          - name: stile
+            label: Tipo di testo
+            type: select
+            options:
+              values: [versi, prosa]
+          - name: sinistra_titolo
+            label: Colonna sinistra – titolo
+            type: string
+          - name: sinistra_testo
+            label: Colonna sinistra – testo
+            type: text
+            description: "Un verso (o un paragrafo) per riga. Per evidenziare una corrispondenza scrivere {a|parole}; usare la stessa lettera nell'altra colonna. Corsivo: *parola*; neretto: **parola**."
+          - name: sinistra_didascalia
+            label: Colonna sinistra – didascalia
+            type: rich-text
+            description: Fonte o edizione del testo di sinistra. Compare sotto la colonna.
+          - name: destra_titolo
+            label: Colonna destra – titolo
+            type: string
+          - name: destra_testo
+            label: Colonna destra – testo
+            type: text
+            description: "Come a sinistra: {a|parole} per la corrispondenza. Lasciare vuoto se si usa un'immagine. Corsivo: *parola*; neretto: **parola**."
+          - name: destra_immagine
+            label: Colonna destra – immagine
+            type: image
+            description: Facoltativa. Se presente, sostituisce il testo della colonna destra.
+          - name: dimensione
+            label: Colonna destra – dimensione dell'immagine
+            type: select
+            description: "Intera = tutta la colonna; media = circa due terzi; piccola = circa metà. Se vuoto: intera."
+            options:
+              values: [intera, media, piccola]
+          - name: destra_didascalia
+            label: Colonna destra – didascalia
+            type: rich-text
+            description: Fonte o edizione del testo o dell'immagine di destra. Compare sotto la colonna.
+          - name: didascalia
+            label: Didascalia comune (facoltativa)
+            type: rich-text
+            description: Nota unica per entrambe le colonne; compare sotto tutto il riquadro. Lasciare vuoto se si usano le didascalie delle colonne.
+
+      - name: presentazione
+        label: Presentazione (parte sempre visibile)
+        type: rich-text
+      - name: approfondimento
+        label: Presentazione (parte che si apre con "Leggi tutta la presentazione")
+        type: rich-text
+      - name: obiettivo_etichetta
+        label: Etichetta dell'obiettivo
+        type: select
+        options:
+          values: ["L’incontro", "L’attività", "Il laboratorio", "Il seminario"]
+      - name: obiettivo
+        label: Obiettivo
+        type: rich-text
+        description: "Continua l'etichetta: «L'incontro» attraverso..."
+      - name: obiettivo_nota
+        label: Nota accanto all'etichetta (facoltativa)
+        type: string
+        description: "Breve indicazione in grigio accanto all'etichetta, es. «1 ora»."
+      - name: laboratorio
+        label: Laboratorio (facoltativo)
+        type: rich-text
+        description: "Descrizione del laboratorio aggiuntivo: compare sotto l'incontro con l'etichetta «Il laboratorio». Lasciare vuoto se non è previsto."
+      - name: laboratorio_nota
+        label: Nota accanto a «Il laboratorio» (facoltativa)
+        type: string
+        description: "Es. «facoltativo · 1 ora in più»."

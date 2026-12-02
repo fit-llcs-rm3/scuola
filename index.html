@@ -1,0 +1,539 @@
+---
+layout: null
+---
+{%- assign h = site.data.home -%}
+{%- assign attivita = site.attivita | sort: "ordine" -%}
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ site.title }}</title>
+<meta name="description" content="{{ site.description | escape }}">
+<!-- Font ospitati nel sito (assets/fonts, licenza SIL OFL 1.1 in OFL.txt): nessuna richiesta a server esterni -->
+<style>
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;src:url(assets/fonts/source-serif-4-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;src:url(assets/fonts/source-serif-4-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Source Serif 4";font-style:italic;font-weight:200 900;font-display:swap;src:url(assets/fonts/source-serif-4-latin-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Source Serif 4";font-style:italic;font-weight:200 900;font-display:swap;src:url(assets/fonts/source-serif-4-latin-ext-italic.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:200 900;font-display:swap;src:url(assets/fonts/source-sans-3-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:200 900;font-display:swap;src:url(assets/fonts/source-sans-3-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Source Sans 3";font-style:italic;font-weight:200 900;font-display:swap;src:url(assets/fonts/source-sans-3-latin-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Source Sans 3";font-style:italic;font-weight:200 900;font-display:swap;src:url(assets/fonts/source-sans-3-latin-ext-italic.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+</style>
+<!-- Questo file è il MODELLO grafico. I testi si modificano in _data/home.yml e nella cartella _attivita (o con Pages CMS). -->
+<style>
+/* VOICE: catalogo di un piccolo editore di cultura; autorevole e invitante
+   IDEA: il testo a fronte: ogni attività mostra una traduzione invece di descriverla
+   PICTURE: le coppie di testi affiancati, con le corrispondenze rubricate in rosso
+   COLOUR and TYPE: bianco caldo, nero d'inchiostro, rosso di rubrica; Source Serif 4 per i testi, Source Sans 3 per il servizio
+   LAYOUT: griglia a 12 colonne, filetti, catalogo già nella prima schermata */
+:root{color-scheme:light;
+  --bg:light-dark(#ffffff,#141312);
+  --panel:light-dark(#f6f3ed,#1d1b19);
+  --ink:light-dark(#1a1917,#ece8e1);
+  --muted:light-dark(#69645c,#a39d93);
+  --rule:light-dark(#d8d2c8,#34302b);
+  --strong:light-dark(#1a1917,#ece8e1);
+  --red:light-dark(#b3261e,#ff8f80);
+  --redbg:light-dark(#f7e3df,#3a1f1b);
+  --serif:"Source Serif 4",Georgia,serif;
+  --sans:"Source Sans 3","Helvetica Neue",Arial,sans-serif}
+:root[data-theme]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.62 var(--serif);overflow-x:clip}
+p{margin:0}
+a{color:inherit}
+h1,h2,h3{margin:0;font-weight:600;text-wrap:balance}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.pad{padding-inline:clamp(16px,3.2vw,44px)}
+.wrap{max-width:1320px;margin-inline:auto}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(14px,2vw,28px)}
+.sans{font-family:var(--sans)}
+.label{font:500 15px/1.4 var(--sans);color:var(--muted)}
+.rubric{color:var(--red)}
+.tlink{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:var(--rule)}
+.tlink:hover{text-decoration-color:currentColor}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;font:500 16px/1 var(--sans);text-decoration:none;border:1px solid var(--strong);color:var(--strong);background:none;cursor:pointer;border-radius:0}
+.btn:hover{background:var(--strong);color:var(--bg)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.red:hover{filter:brightness(1.1);background:var(--red);color:#fff}
+
+/* barra */
+.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--rule)}
+.top .bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 24px;min-height:60px}
+.brand{font:600 20px/1 var(--serif);text-decoration:none;white-space:nowrap}
+.hero .tag{font:400 16px/1.45 var(--sans);color:var(--muted);margin-top:22px}
+.brand i{font-weight:600}
+.top nav{display:flex;flex-wrap:wrap;align-items:center;gap:2px 22px;font:500 16px/1 var(--sans)}
+.top nav a{text-decoration:none;padding:14px 0}
+.top nav a:hover{color:var(--red)}
+.top nav .btn{padding:0 16px;min-height:40px}
+
+/* apertura */
+.hero{padding-block:clamp(40px,6vw,88px) clamp(40px,5vw,72px);row-gap:40px}
+.hero-l{grid-column:1 / -1}
+.hero-l .label{margin-bottom:22px}
+.hero h1{font-size:clamp(44px,6.4vw,88px);line-height:1;letter-spacing:-.02em;font-weight:600}
+.hero h1 i{font-weight:600}
+.hero .sub{font-size:clamp(22px,2.3vw,30px);line-height:1.3;margin-top:18px;color:var(--muted);font-style:italic}
+
+/* sezioni testuali */
+.sec{border-top:1px solid var(--strong);padding-block:14px clamp(56px,7vw,104px)}
+.sec-head{grid-column:1 / -1;display:flex;justify-content:space-between;gap:16px;margin-bottom:clamp(32px,5vw,64px)}
+.sec{padding-top:clamp(28px,3.5vw,48px)}
+.sec h2{grid-column:1 / span 4;font:600 clamp(26px,2.5vw,34px)/1.15 var(--sans);letter-spacing:-.01em}
+.sec h2.full{grid-column:1 / -1;margin-bottom:clamp(32px,4vw,56px)}
+.prose{grid-column:6 / span 7;display:grid;gap:1em;max-width:66ch}
+.formats{list-style:none;padding:0;margin:.4em 0 0;border-top:1px solid var(--rule)}
+.formats li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.formats b{font-weight:600}
+.formats span{font:400 16px/1.5 var(--sans);color:var(--muted)}
+
+/* catalogo: tessere */
+.tiles{grid-column:1 / -1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px);margin-bottom:clamp(56px,8vw,112px)}
+.tile{display:block;text-decoration:none}
+.sq{aspect-ratio:1/1;background:var(--panel);display:flex;align-items:center;justify-content:center;padding:8%;transition:background .25s,color .25s}
+.sq{position:relative}
+.sq .lbl{font:600 clamp(28px,3.8vw,56px)/1.05 var(--serif);letter-spacing:-.02em;text-align:center;transition:opacity .2s}
+.sq .lvl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:8%;font:600 clamp(22px,2.4vw,34px)/1.15 var(--sans);opacity:0;transition:opacity .2s}
+.tile:focus-visible .sq{background:var(--red);color:#fff}
+.tile:focus-visible .lbl{opacity:0}
+.tile:focus-visible .lvl{opacity:1}
+@media (hover:hover){.tile:hover .sq{background:var(--red);color:#fff}.tile:hover .lbl{opacity:0}.tile:hover .lvl{opacity:1}.tile:hover .cap b{color:var(--red)}}
+.cap{display:grid;gap:2px;padding-top:12px}
+.cap b{font-weight:600;font-size:19px;line-height:1.3}
+.cap span{font:500 15px/1.4 var(--sans);color:var(--red)}
+.cap .who{color:var(--muted);font-weight:400}
+.cap .grado{font:inherit;color:inherit}
+@media (hover:hover){.cap .grado{display:none}}
+@media (hover:none){.sq .lvl{display:none}}
+
+/* schede */
+.entry{grid-column:1 / -1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(14px,2vw,28px);border-top:1px solid var(--rule);padding-block:20px clamp(56px,7vw,96px)}
+.entry{scroll-margin-top:72px}
+.e-head{grid-column:1 / span 7}
+.e-head .label{margin-bottom:12px}
+.e-head h3{font-size:clamp(28px,3vw,42px);line-height:1.12;letter-spacing:-.012em}
+.facts{grid-column:9 / span 4;margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 18px;align-self:start;font:400 15.5px/1.4 var(--sans)}
+.facts dt,.facts dd{padding:9px 0;border-bottom:1px solid var(--rule);margin:0}
+.facts dt{color:var(--muted)}
+.facts dt:first-of-type,.facts dd:first-of-type{padding-top:0}
+.facts dd{font-weight:500}
+.facts dd a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:var(--rule)}
+.facts dd a:hover{color:var(--red);text-decoration-color:currentColor}
+
+.fronte{grid-column:1 / -1;margin-block:clamp(28px,4vw,48px);background:var(--panel);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);position:relative}
+.fronte .col{display:flex;flex-direction:column;position:relative}
+.fronte .col+.col::before{content:"";position:absolute;top:24px;bottom:24px;left:0;border-left:1px solid var(--rule)}
+.fronte .cap-col{margin-top:auto;padding-top:20px;font:400 14px/1.4 var(--sans);color:var(--muted)}
+.col{padding:clamp(20px,3vw,40px)}
+.col .label{margin-bottom:14px}
+.verse{font-size:clamp(19px,1.7vw,23px);line-height:1.55}
+.verse p+p{margin-top:.2em}
+.prosa{font-size:clamp(18px,1.5vw,20px);line-height:1.6}
+.k{background:linear-gradient(var(--redbg),var(--redbg)) no-repeat 0 100%/100% 0;border-bottom:1.5px solid var(--red);transition:background-size .2s;cursor:default}
+.k.on{background-size:100% 100%}
+.ph{color:var(--muted);font-style:italic}
+.imgph{aspect-ratio:4/3;border:1px dashed var(--muted);display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;font:400 15px/1.4 var(--sans);color:var(--muted)}
+.fronte img{display:block;width:100%;height:auto;max-height:560px;object-fit:contain;object-position:left top}
+.fronte img.dim-media{width:66%}
+.fronte img.dim-piccola{width:50%}
+@media (max-width:640px){.fronte img.dim-media{width:80%}.fronte img.dim-piccola{width:60%}}
+.fronte figcaption{grid-column:1 / -1;margin:0 clamp(20px,3vw,40px);padding:12px 0 clamp(16px,2vw,24px);border-top:1px solid var(--rule);font:400 14px/1.4 var(--sans);color:var(--muted)}
+
+.e-body{grid-column:1 / span 7;display:grid;gap:1em;max-width:66ch}
+.e-side{grid-column:9 / span 4;display:grid;gap:12px;align-content:start}
+.goal{border-left:2px solid var(--red);padding-left:16px}
+.goal b{display:block;font:600 15px/1.4 var(--sans);color:var(--red);margin-bottom:4px}
+.goal .meta{font:500 13px/1.4 var(--sans);color:var(--muted);margin-left:.5em;letter-spacing:.01em}
+.goal+.goal{margin-top:22px}
+.goal.lab p{margin:0}.goal.lab p+p{margin-top:.6em}
+details summary{cursor:pointer;list-style:none;font:500 16px/1 var(--sans);display:inline-flex;align-items:center;gap:10px;min-height:44px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";font-size:20px;font-weight:400}
+details[open] summary::after{content:"−"}
+details[open] summary .o{display:none}
+summary .c{display:none}details[open] summary .c{display:inline}
+details p{margin-top:.6em}
+.e-side .btn{justify-content:space-between;width:100%}
+
+/* richiesta */
+.req{background:var(--panel);color:var(--ink);border-top:3px solid var(--red);padding-block:clamp(40px,6vw,80px)}
+.req h2{grid-column:1 / -1;font-size:clamp(30px,3.4vw,46px);line-height:1.1;margin-bottom:clamp(20px,3vw,32px)}
+.req .prose{grid-column:1 / span 8;color:inherit}
+.req .label{color:var(--muted)}
+.req .btn{border-color:var(--ink);color:var(--ink)}
+.req .btn:hover{background:var(--ink);color:var(--bg)}
+.req .btn.red{border-color:var(--red);color:#fff}
+.req .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+
+footer{padding-block:28px 36px;font:400 15px/1.5 var(--sans);color:var(--muted);row-gap:20px}
+footer .f1{grid-column:1 / span 4}footer .f2{grid-column:5 / span 4}footer .f3{grid-column:9 / span 4}
+footer b{color:var(--ink);font:600 18px/1.3 var(--serif)}
+
+@media (max-width:960px){
+  .hero-l,.sec h2,.prose,.req .prose,.e-head,.facts,.e-body,.e-side,.req h2{grid-column:1 / -1}
+  .sec h2,.req h2{margin-bottom:24px}
+  .facts{margin-top:28px}
+  .e-side{margin-top:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+}
+@media (max-width:960px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){
+  .tiles{grid-template-columns:minmax(0,1fr)}
+  body{font-size:17px}
+  .fronte{grid-template-columns:minmax(0,1fr)}
+  .fronte .col+.col::before{display:none}
+  .col+.col{border-top:1px solid var(--rule)}
+  footer .f1,footer .f2,footer .f3{grid-column:1 / -1}
+}
+
+/* link nel testo: puntini rossi, evidenziatore al passaggio, freccina per i link esterni */
+.prose a:not(.btn),.e-body a:not(.btn),.facts dd a:not(.btn),.fronte figcaption a:not(.btn),.fronte .cap-col a:not(.btn),footer a:not(.btn){color:inherit;text-decoration-line:underline;text-decoration-style:dotted;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px;background:linear-gradient(var(--redbg),var(--redbg)) no-repeat 0 100%/100% 0;transition:background-size .2s ease;border-radius:1px}
+.prose a:not(.btn):hover,.e-body a:not(.btn):hover,.facts dd a:not(.btn):hover,.fronte figcaption a:not(.btn):hover,.fronte .cap-col a:not(.btn):hover,footer a:not(.btn):hover,
+.prose a:not(.btn):focus-visible,.e-body a:not(.btn):focus-visible,.facts dd a:not(.btn):focus-visible,footer a:not(.btn):focus-visible{background-size:100% 100%;color:var(--ink)}
+:is(.prose,.e-body,.facts dd,.fronte figcaption,.fronte .cap-col,footer) a:not(.btn)[href^="http"]::after{content:"↗";font:500 .72em/1 var(--sans);margin-left:.18em;position:relative;top:-.32em;color:var(--red);text-decoration:none;display:inline-block}
+
+/* stampa della scheda */
+.print-only{display:none}
+@media print{
+  @page{size:A4;margin:16mm 16mm 18mm}
+  :root{color-scheme:light}
+  html,body{background:#fff!important;color:#111!important}
+  body{font-size:10.5pt;line-height:1.45}
+  .tiles,.top,.subnav,.req,footer,.e-side,details summary{display:none!important}
+  body.one main>*:not(#catalogo){display:none!important}
+  body.one .entry:not(.printing),body.one #catalogo h2.full{display:none!important}
+  .pad{padding-inline:0!important}
+  .sec{padding:0!important;border:0!important}
+  .entry{display:block!important;padding:0!important;border:0!important;margin:0!important}
+  .print-only{display:block}
+  .print-head{font:500 8.5pt/1.3 var(--sans);color:#555;border-bottom:.5pt solid #999;padding-bottom:5pt;margin-bottom:12pt}
+  .e-head .label{font-size:9pt;margin-bottom:4pt}
+  .e-head h3{font-size:18pt;line-height:1.15}
+  .facts{margin:12pt 0 0!important;font-size:9pt;grid-template-columns:auto minmax(0,1fr);border-top:.75pt solid #111}
+  .facts dt,.facts dd{padding:3pt 0}
+  .fronte{margin:14pt 0!important;background:#f4f2ee!important;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .fronte .col{padding:10pt 12pt}
+  .fronte .col .label{font-size:8.5pt;margin-bottom:6pt}
+  .verse,.prosa{font-size:10.5pt!important;line-height:1.45!important}
+  .fronte .cap-col,.fronte figcaption{font-size:8pt}
+  .fronte figcaption{margin:0 12pt;padding:6pt 0 8pt}
+  .fronte img{max-height:58mm}
+  .e-body{display:block!important;max-width:none}
+  .e-body>*+*,.e-body details>p{margin-top:.7em}
+  .e-body details{display:block}
+  .goal{margin-top:12pt!important;break-inside:avoid}
+  .goal b{font-size:9pt}
+  .goal .meta{font-size:8pt}
+  .print-req{margin-top:14pt;padding-top:6pt;border-top:.5pt solid #999;font:400 9pt/1.4 var(--sans);color:#333;overflow-wrap:anywhere}
+  a{color:inherit!important;background:none!important}
+  :is(.prose,.e-body,.facts dd,.fronte figcaption,.fronte .cap-col,footer) a:not(.btn)[href^="http"]::after{content:none}
+}
+
+/* telefono: barra compatta su una riga; il menu delle sezioni scorre con la pagina */
+.subnav,.top .short{display:none}
+@media (max-width:640px){
+  .tiles{grid-template-columns:minmax(0,1fr);gap:14px}
+  .sq{aspect-ratio:2.2/1}
+  .sq .lbl{font-size:30px}
+  .sq .lvl{font-size:22px}
+  html{scroll-padding-top:64px}
+  .top .bar{flex-wrap:nowrap;min-height:52px}
+  .top .navlink,.top .long{display:none}
+  .top .short{display:inline}
+  .top nav .btn{min-height:38px;padding:0 14px;font-size:15px}
+  .brand{font-size:18px}
+  .subnav{display:flex;flex-wrap:wrap;gap:0 20px;font:500 15px/1 var(--sans);border-bottom:1px solid var(--rule)}
+  .subnav a{text-decoration:none;padding:13px 0;color:var(--muted)}
+}
+
+/* soluzione 1: una scheda alla volta */
+.js .entry{display:none!important}
+.js .entry.sel{display:grid!important;border-top:1px solid var(--strong);margin-top:clamp(40px,6vw,72px);animation:apri .32s ease-out}
+@keyframes apri{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.hint{display:none}
+.js .hint{display:block;grid-column:1 / -1;margin:calc(-1 * clamp(16px,2.5vw,36px)) 0 clamp(20px,2.5vw,28px);font:500 16px/1.4 var(--sans);color:var(--muted)}
+.tile.sel .sq{box-shadow:inset 0 0 0 3px var(--red)}
+.tile.sel .cap b{color:var(--red)}
+.toidx{grid-column:1 / -1;margin:clamp(28px,4vw,48px) 0 0;padding-top:16px;border-top:1px solid var(--rule);font:500 15px/1.4 var(--sans)}
+.toidx a{color:var(--red);text-decoration:none}
+.toidx a:hover{text-decoration:underline}
+@media print{.toidx,.hint{display:none!important}.js .entry.printing{display:block!important}}
+
+/* sezione richiesta: su telefono è una barra che si apre al tocco */
+.req-toggle{all:unset;display:block;cursor:default}
+.req-toggle:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+.req-ico{display:none}
+@media (max-width:640px){
+  .req{padding-block:0}
+  .req h2{margin:0!important;font-size:24px!important}
+  .req-toggle{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0;min-height:44px}
+  .req-ico{display:block;flex:none;width:28px;height:28px;border:1.5px solid var(--red);border-radius:50%;position:relative}
+  .req-ico::before,.req-ico::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:var(--red);transform:translate(-50%,-50%)}
+  .req-ico::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .2s}
+  .req.open .req-ico::after{transform:translate(-50%,-50%) rotate(0deg)}
+  .js .req:not(.open) #req-body{display:none}
+  .req.open #req-body{padding-bottom:32px;animation:apri .25s ease-out}
+}
+.entry.no-fronte .e-body,.entry.no-fronte .e-side{margin-top:clamp(28px,4vw,48px)}
+.fronte.solo{grid-template-columns:minmax(0,1fr)}
+.fronte.solo .col{max-width:760px}
+</style>
+</head>
+<body>
+
+<header class="top pad">
+  <div class="wrap bar">
+    <a class="brand" href="#inizio"><i>{{ h.titolo_corsivo | smartify }}</i> {{ h.titolo_tondo | smartify }}</a>
+    <nav aria-label="Sezioni">
+      <a class="navlink" href="#progetto">Il progetto</a>
+      <a class="navlink" href="#scuole">Per le scuole</a>
+      <a class="navlink" href="#catalogo">Catalogo</a>
+      <a class="btn red" href="#richiesta"><span class="long">Richiedi un’attività</span><span class="short">Richiedi</span></a>
+    </nav>
+  </div>
+</header>
+<nav class="subnav pad" aria-label="Sezioni (telefono)">
+  <a href="#progetto">Il progetto</a>
+  <a href="#scuole">Per le scuole</a>
+  <a href="#catalogo">Catalogo</a>
+</nav>
+
+<main>
+<section class="pad" id="inizio">
+  <div class="wrap grid hero">
+    <div class="hero-l">
+      <h1><i>{{ h.titolo_corsivo | smartify }}</i> {{ h.titolo_tondo | smartify }}</h1>
+      <p class="sub">{{ h.sottotitolo | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+      {%- if h.crediti and h.crediti != "" %}
+      <p class="tag">{{ h.crediti | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+      {%- endif %}
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="progetto">
+  <div class="wrap grid sec">
+    <h2>{{ h.progetto_titolo | markdownify | remove: '<p>' | remove: '</p>' | strip }}</h2>
+    <div class="prose">
+      {{ h.progetto_testo | markdownify }}
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="scuole">
+  <div class="wrap grid sec">
+    <h2>{{ h.scuole_titolo | markdownify | remove: '<p>' | remove: '</p>' | strip }}</h2>
+    <div class="prose">
+      {{ h.scuole_testo | markdownify }}
+      {%- if h.formati %}
+      <ul class="formats">
+        {%- for f in h.formati %}
+        <li><b>{{ f.nome | markdownify | remove: '<p>' | remove: '</p>' | strip }}</b><span>{{ f.descrizione | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span></li>
+        {%- endfor %}
+      </ul>
+      {%- endif %}
+      {{ h.scuole_temi | markdownify }}
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="catalogo">
+  <div class="wrap grid sec">
+    <h2 class="full">{{ h.catalogo_titolo | markdownify | remove: '<p>' | remove: '</p>' | strip }}</h2>
+    <p class="hint">Scegli un’attività per leggerne la scheda completa.</p>
+
+    <div class="tiles">
+      {%- for a in attivita %}
+      <a class="tile" href="#{{ a.slug }}">
+        <div class="sq"><span class="lbl">{{ a.etichetta | markdownify | remove: '<p>' | remove: '</p>' | strip | newline_to_br }}</span><span class="lvl">{% if a.retro and a.retro != "" %}{{ a.retro | markdownify | remove: '<p>' | remove: '</p>' | strip | newline_to_br }}{% else %}{{ a.grado | markdownify | remove: '<p>' | remove: '</p>' | strip }}{% endif %}</span></div>
+        <div class="cap"><b>{% if a.titolo_breve %}{{ a.titolo_breve | markdownify | remove: '<p>' | remove: '</p>' | strip }}{% else %}{{ a.titolo | markdownify | remove: '<p>' | remove: '</p>' | strip }}{% endif %}</b><span>{{ a.ambito | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span><span class="who"><span class="grado">{{ a.grado | markdownify | remove: '<p>' | remove: '</p>' | strip }} · </span>{{ a.formato | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span></div>
+      </a>
+      {%- endfor %}
+    </div>
+
+    {%- for a in attivita %}
+    {%- assign fr = a.fronte %}
+    {%- assign fr_on = false %}
+    {%- if fr and fr.sinistra_testo and fr.sinistra_testo != "" %}{% assign fr_on = true %}{% endif %}
+    <article class="entry{% unless fr_on %} no-fronte{% endunless %}" id="{{ a.slug }}">
+      <p class="print-only print-head">{{ h.titolo_corsivo }} {{ h.titolo_tondo }} · {{ h.dipartimento_nome }}, Università Roma Tre</p>
+      <header class="e-head">
+        <p class="label rubric">{{ a.ambito | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+        <h3>{{ a.titolo | markdownify | remove: '<p>' | remove: '</p>' | strip }}</h3>
+      </header>
+      <dl class="facts">
+        {%- if a.grado and a.grado != "" %}<dt>Destinatari</dt><dd>{{ a.grado | markdownify | remove: '<p>' | remove: '</p>' | strip }}</dd>{% endif %}
+        {%- if a.formato and a.formato != "" %}<dt>Formato</dt><dd>{{ a.formato | markdownify | remove: '<p>' | remove: '</p>' | strip }}</dd>{% endif %}
+        {%- if a.durata and a.durata != "" %}<dt>Durata</dt><dd>{{ a.durata | markdownify | remove: '<p>' | remove: '</p>' | strip }}</dd>{% endif %}
+        {%- if a.sede and a.sede != "" %}<dt>Sede</dt><dd>{{ a.sede | markdownify | remove: '<p>' | remove: '</p>' | strip }}</dd>{% endif %}
+        {%- if a.docenti and a.docenti != "" %}<dt>A cura di</dt><dd>{{ a.docenti | markdownify | remove: '<p>' | remove: '</p>' | strip }}</dd>{% endif %}
+      </dl>
+      {%- if fr_on %}
+      {%- assign fr_dx = false %}
+      {%- if fr.destra_immagine and fr.destra_immagine != "" %}{% assign fr_dx = true %}{% endif %}
+      {%- if fr.destra_testo and fr.destra_testo != "" %}{% assign fr_dx = true %}{% endif %}
+      <figure class="fronte{% unless fr_dx %} solo{% endunless %}" style="margin-inline:0">
+        <div class="col">
+          <p class="label">{{ fr.sinistra_titolo | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+          <div class="t {% if fr.stile == 'prosa' %}prosa{% else %}verse{% endif %}">
+            {%- assign righe = fr.sinistra_testo | newline_to_br | split: "<br />" %}
+            {%- for r in righe %}{% assign rr = r | strip %}{% if rr != "" %}
+            <p>{{ rr | replace: '|', '¦' | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>{% endif %}{% endfor %}
+          </div>
+          {%- if fr.sinistra_didascalia and fr.sinistra_didascalia != "" %}
+          <p class="cap-col">{{ fr.sinistra_didascalia | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+          {%- endif %}
+        </div>
+        {%- if fr_dx %}
+        <div class="col">
+          <p class="label">{{ fr.destra_titolo | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+          {%- if fr.destra_immagine and fr.destra_immagine != "" %}
+          {%- assign img = fr.destra_immagine %}{% assign c0 = img | slice: 0 %}{% if c0 == "/" %}{% assign img = img | remove_first: "/" %}{% endif %}
+          <img class="dim-{{ fr.dimensione | default: 'intera' }}" src="{{ img }}" alt="{{ fr.destra_titolo | strip_html | escape }}" loading="lazy">
+          {%- elsif fr.destra_testo and fr.destra_testo != "" %}
+          <div class="t {% if fr.stile == 'prosa' %}prosa{% else %}verse{% endif %}">
+            {%- assign righe = fr.destra_testo | newline_to_br | split: "<br />" %}
+            {%- for r in righe %}{% assign rr = r | strip %}{% if rr != "" %}
+            <p>{{ rr | replace: '|', '¦' | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>{% endif %}{% endfor %}
+          </div>
+          {%- else %}
+          <div class="imgph">Immagine da inserire</div>
+          {%- endif %}
+          {%- if fr.destra_didascalia and fr.destra_didascalia != "" %}
+          <p class="cap-col">{{ fr.destra_didascalia | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+          {%- endif %}
+        </div>
+        {%- endif %}
+        {%- if fr.didascalia and fr.didascalia != "" %}
+        <figcaption>{{ fr.didascalia | markdownify | remove: '<p>' | remove: '</p>' | strip }}</figcaption>
+        {%- endif %}
+      </figure>
+      {%- endif %}
+      <div class="e-body">
+        {{ a.presentazione | markdownify }}
+        {%- if a.approfondimento and a.approfondimento != "" %}
+        <details>
+          <summary><span class="o">Leggi tutta la presentazione</span><span class="c">Chiudi</span></summary>
+          {{ a.approfondimento | markdownify }}
+        </details>
+        {%- endif %}
+        {%- if a.obiettivo and a.obiettivo != "" %}
+        <div class="goal"><b>{{ a.obiettivo_etichetta | smartify }}{% if a.obiettivo_nota and a.obiettivo_nota != "" %} <span class="meta">{{ a.obiettivo_nota | smartify }}</span>{% endif %}</b>{{ a.obiettivo | markdownify | remove: '<p>' | remove: '</p>' | strip }}</div>
+        {%- endif %}
+        {%- if a.laboratorio and a.laboratorio != "" %}
+        <div class="goal lab"><b>Il laboratorio{% if a.laboratorio_nota and a.laboratorio_nota != "" %} <span class="meta">{{ a.laboratorio_nota | smartify }}</span>{% endif %}</b>{{ a.laboratorio | markdownify }}</div>
+        {%- endif %}
+      </div>
+      {%- if h.modulo_url and h.modulo_url != "" %}
+      <p class="print-only print-req">Per richiedere l’attività: {{ h.modulo_url }}</p>
+      {%- endif %}
+      <div class="e-side">
+        {%- if h.modulo_url and h.modulo_url != "" %}
+        <a class="btn red" href="{{ h.modulo_url }}" target="_blank" rel="noopener">Richiedi l’attività con il modulo online <span aria-hidden="true">↗</span></a>
+        {%- else %}
+        <a class="btn red" href="#richiesta">Richiedi questa attività <span aria-hidden="true">→</span></a>
+        {%- endif %}
+        <button class="btn" type="button" data-print>Stampa la scheda <span aria-hidden="true">↓</span></button>
+      </div>
+      <p class="toidx"><a href="#catalogo">↑ Torna alle attività</a></p>
+    </article>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="req pad" id="richiesta">
+  <div class="wrap grid">
+    <h2><button class="req-toggle" type="button" aria-expanded="true" aria-controls="req-body">{{ h.richiesta_titolo | markdownify | remove: '<p>' | remove: '</p>' | strip }}<span class="req-ico" aria-hidden="true"></span></button></h2>
+    <div class="prose" id="req-body">
+      {%- if h.richiesta_etichetta and h.richiesta_etichetta != "" %}
+      <p class="label">{{ h.richiesta_etichetta | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+      {%- endif %}
+      {{ h.richiesta_testo | markdownify }}
+      <div class="acts">
+        {%- if h.modulo_url and h.modulo_url != "" %}
+        <a class="btn red" href="{{ h.modulo_url }}">Modulo di richiesta <span aria-hidden="true">→</span></a>
+        {%- endif %}
+        {%- if h.email and h.email != "" %}
+        <a class="btn" href="mailto:{{ h.email }}">{{ h.email }}</a>
+        {%- endif %}
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pad">
+  <div class="wrap grid">
+    <div class="f1"><b><i>{{ h.titolo_corsivo | smartify }}</i> {{ h.titolo_tondo | smartify }}</b><br>{{ h.sottotitolo | markdownify | remove: '<p>' | remove: '</p>' | strip }}</div>
+    <div class="f2"><a class="tlink" href="{{ h.dipartimento_url }}">{{ h.dipartimento_nome | markdownify | remove: '<p>' | remove: '</p>' | strip }}</a><br>Università Roma Tre</div>
+    <div class="f3">Progetto finanziato dal <a class="tlink" href="{{ h.bando_url }}">Bando di Ateneo 2026</a> per la Valorizzazione della conoscenza</div>
+  </div>
+</footer>
+
+<script>
+{
+
+  // sezione richiesta: su telefono chiusa, si apre al tocco o arrivando da un link #richiesta
+  const req = document.getElementById('richiesta');
+  const reqBtn = req && req.querySelector('.req-toggle');
+  if (req && reqBtn) {
+    const piccolo = matchMedia('(max-width:640px)');
+    const imposta = (aperta) => { req.classList.toggle('open', aperta); reqBtn.setAttribute('aria-expanded', piccolo.matches ? String(aperta) : 'true'); };
+    imposta(!piccolo.matches || location.hash === '#richiesta');
+    reqBtn.addEventListener('click', () => { if (piccolo.matches) imposta(!req.classList.contains('open')); });
+    window.addEventListener('hashchange', () => { if (location.hash === '#richiesta') imposta(true); });
+    document.querySelectorAll('a[href="#richiesta"]').forEach(a => a.addEventListener('click', () => imposta(true)));
+    piccolo.addEventListener('change', () => imposta(!piccolo.matches || req.classList.contains('open')));
+  }
+
+  // soluzione 1: mostra solo la scheda scelta (indirizzo #id-attività)
+  document.documentElement.classList.add('js');
+  const schede = [...document.querySelectorAll('.entry')];
+  const tessere = [...document.querySelectorAll('.tile')];
+  const hint = document.querySelector('.hint');
+  const mostra = (scorri) => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const e = schede.find(x => x.id === id);
+    schede.forEach(x => x.classList.toggle('sel', x === e));
+    tessere.forEach(t => t.classList.toggle('sel', !!e && t.getAttribute('href') === '#' + id));
+    if (e && scorri) e.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  };
+  window.addEventListener('hashchange', () => mostra(true));
+  mostra(true);
+  // marcatori {x|testo} del testo a fronte -> corrispondenze evidenziabili
+  document.querySelectorAll('.fronte .col .t').forEach(el => {
+    el.innerHTML = el.innerHTML.replace(/\{([A-Za-z0-9]+)¦([^}]*)\}/g, '<span class="k" data-k="$1">$2</span>');
+  });
+  // corrispondenze nel testo a fronte: evidenzia la coppia
+  const fronti = document.querySelectorAll('.fronte');
+  fronti.forEach(f => {
+    const keys = f.querySelectorAll('.k');
+    const set = (k, on) => f.querySelectorAll('.k[data-k="' + k + '"]').forEach(x => x.classList.toggle('on', on));
+    keys.forEach(el => {
+      el.tabIndex = 0;
+      el.addEventListener('mouseenter', () => set(el.dataset.k, true));
+      el.addEventListener('mouseleave', () => set(el.dataset.k, false));
+      el.addEventListener('focus', () => set(el.dataset.k, true));
+      el.addEventListener('blur', () => set(el.dataset.k, false));
+    });
+  });
+  // in stampa le presentazioni si aprono per intero
+  let opened = [];
+  window.addEventListener('beforeprint', () => { opened = [...document.querySelectorAll('details:not([open])')]; opened.forEach(d => d.open = true); });
+  window.addEventListener('afterprint', () => { opened.forEach(d => d.open = false); opened = []; });
+  // stampa della singola scheda
+  document.querySelectorAll('[data-print]').forEach(b => b.addEventListener('click', () => {
+    const e = b.closest('.entry');
+    document.body.classList.add('one'); e.classList.add('printing');
+    const done = () => { document.body.classList.remove('one'); e.classList.remove('printing'); window.removeEventListener('afterprint', done); };
+    window.addEventListener('afterprint', done);
+    try { window.print(); } catch (err) { done(); }
+  }));
+}
+</script>
+</body>
+</html>

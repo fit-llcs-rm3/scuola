@@ -1,0 +1,15 @@
+# Configurazione del sito Jekyll (GitHub Pages)
+title: "Found in translation · Sezione scuola"
+description: "Found in translation. Traduzione e società. Officine per un sapere condiviso: catalogo delle attività per le scuole secondarie del Dipartimento di Lingue, Letterature e Culture Straniere dell'Università Roma Tre."
+lang: it
+
+markdown: kramdown
+
+# Ogni attività del catalogo è un file nella cartella _attivita
+collections:
+  attivita:
+    output: false
+
+exclude:
+  - README.md
+  - LICENSE

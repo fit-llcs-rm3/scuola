@@ -24,7 +24,7 @@ fronte:
   sinistra_titolo: Valérie Rouzeau, *Quand je me deux*
   sinistra_testo: >-
     Conversation avec des enfants petits et grands (parole hybride) à propos de
-    poésie ...Je ne connais pas les poésies je crois que c’est quelques chose de
+    poésie ...Je ne connais pas les poésies je crois que c’est quelque chose de
     joli mais je connais la pub les grands panneaux avec leurs tropes trop top
     je tombe dedans comme en amour […] moi j’écris des chansons pour le garçon
     que je kiffe c’est kif-kif finalement on se ressemble mais n'empêche la

@@ -82,7 +82,7 @@ laboratorio: >-
   italiano contemporaneo pubblicata, per mettere a fuoco questioni relative alle
   scelte di tradizione e alle trasformazioni subìte dalla lingua.
 
-  - Gli studenti lavorano in gruppoi ed elaborano, guidati dal docente nella
+  - Gli studenti lavorano in gruppo ed elaborano, guidati dal docente nella
   strutturazione del dialogo, i contenuti di una "conversazione impossibile" fra
   Boccaccio e un suo moderno traduttore; così facendo, ragionano sui pro e i
   contro del tradurre un'opera come il *Decameron*.
